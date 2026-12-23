@@ -1,1 +1,0 @@
-{"name": "Super Happy", "short_name": "Super Happy", "display": "fullscreen", "orientation": "landscape", "background_color": "#120807", "theme_color": "#120807", "icons": [{"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}, {"src": "icon-180.png", "sizes": "180x180", "type": "image/png"}]}
