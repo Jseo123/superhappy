@@ -1,0 +1,4 @@
+const V = 'happy-69121a901bdvgL', FILES = ["./", "art.js", "bitter.woff2", "boot.js", "cast.js", "enzo.js", "game.js", "home.js", "icon-180.png", "icon-512.png", "index.html", "jose.js", "krampus.js", "manifest.json", "photos.js", "photos.locked.json", "ranchers.woff2", "sound.js", "tub.js"];
+self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
+self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n.startsWith('happy-') && n !== V).map(n => caches.delete(n)))).then(() => self.clients.claim())));
+self.addEventListener('fetch', e => { if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return; e.respondWith(caches.open(V).then(c => c.match(e.request, { ignoreSearch: true }).then(r => r || (e.request.mode === 'navigate' ? c.match('./') : null) || fetch(e.request)))); });
